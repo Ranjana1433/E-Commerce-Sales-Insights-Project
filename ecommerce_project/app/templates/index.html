@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Sales Insights | TCS Industry Project</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+
+<!-- ── Sidebar ────────────────────────────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">📊</div>
+    <div>
+      <div class="brand-name">Sales Insights</div>
+      <div class="brand-sub">E-Commerce Dashboard</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <button class="nav-item active" data-page="overview">
+      <span class="nav-icon">🏠</span> Overview
+    </button>
+    <button class="nav-item" data-page="sales">
+      <span class="nav-icon">📈</span> Sales Trends
+    </button>
+    <button class="nav-item" data-page="customers">
+      <span class="nav-icon">👥</span> Customers
+    </button>
+    <button class="nav-item" data-page="products">
+      <span class="nav-icon">📦</span> Products
+    </button>
+    <button class="nav-item" data-page="reports">
+      <span class="nav-icon">📄</span> Reports
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="tcs-badge">TCS Industry Project</div>
+    <div class="sidebar-sub">Data Analytics · 90 Hrs</div>
+  </div>
+</aside>
+
+<!-- ── Main Content ───────────────────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 class="page-title" id="page-title">Overview Dashboard</h1>
+      <p class="page-sub" id="page-sub">Key performance metrics for your e-commerce business</p>
+    </div>
+    <div class="topbar-right">
+      <div class="period-selector">
+        <button class="period-btn active" data-period="7d">7 Days</button>
+        <button class="period-btn" data-period="30d">30 Days</button>
+        <button class="period-btn" data-period="90d">90 Days</button>
+        <button class="period-btn" data-period="1y">1 Year</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── PAGE: OVERVIEW ── -->
+  <section class="page active" id="page-overview">
+    <!-- KPI Cards -->
+    <div class="kpi-grid" id="kpi-grid">
+      <div class="kpi-card loading"><div class="kpi-label">Total Revenue</div><div class="kpi-val">—</div></div>
+      <div class="kpi-card loading"><div class="kpi-label">Total Orders</div><div class="kpi-val">—</div></div>
+      <div class="kpi-card loading"><div class="kpi-label">Avg Order Value</div><div class="kpi-val">—</div></div>
+      <div class="kpi-card loading"><div class="kpi-label">Unique Customers</div><div class="kpi-val">—</div></div>
+      <div class="kpi-card loading"><div class="kpi-label">Profit Margin</div><div class="kpi-val">—</div></div>
+      <div class="kpi-card loading"><div class="kpi-label">Avg Rating</div><div class="kpi-val">—</div></div>
+    </div>
+
+    <!-- Revenue Trend -->
+    <div class="chart-card full-width">
+      <div class="chart-header">
+        <div><div class="chart-title">Revenue Over Time</div><div class="chart-sub">Daily/weekly revenue trend for the selected period</div></div>
+      </div>
+      <div class="chart-wrap" style="height:260px"><canvas id="revTrendChart"></canvas></div>
+    </div>
+
+    <div class="charts-row">
+      <!-- Category Donut -->
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Sales by Category</div></div>
+        <div id="cat-legend" class="legend-row"></div>
+        <div class="chart-wrap" style="height:220px"><canvas id="catChart"></canvas></div>
+      </div>
+      <!-- Orders by Hour -->
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Orders by Hour</div><div class="chart-sub">Peak ordering hours</div></div>
+        <div class="chart-wrap" style="height:220px"><canvas id="hourChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Top Products -->
+    <div class="chart-card full-width">
+      <div class="chart-header"><div class="chart-title">Top Products by Revenue</div></div>
+      <div class="chart-wrap" style="height:220px"><canvas id="topProdChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: SALES TRENDS ── -->
+  <section class="page" id="page-sales">
+    <div class="kpi-grid four-col">
+      <div class="kpi-card" id="st-aov"><div class="kpi-label">Avg Order Value</div><div class="kpi-val">—</div><div class="kpi-delta up">Loading…</div></div>
+      <div class="kpi-card"><div class="kpi-label">Return Rate</div><div class="kpi-val" id="st-rr">—</div><div class="kpi-delta down">Delivered orders returned</div></div>
+      <div class="kpi-card"><div class="kpi-label">Profit Margin</div><div class="kpi-val" id="st-pm">—</div><div class="kpi-delta up">Net margin %</div></div>
+      <div class="kpi-card"><div class="kpi-label">Avg Rating</div><div class="kpi-val" id="st-rt">—</div><div class="kpi-delta up">Customer satisfaction</div></div>
+    </div>
+
+    <div class="chart-card full-width">
+      <div class="chart-header"><div class="chart-title">Revenue vs Target</div><div class="chart-sub">Actual revenue against 5% growth target</div></div>
+      <div class="chart-wrap" style="height:260px"><canvas id="targetChart"></canvas></div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Revenue by Channel</div></div>
+        <div class="chart-wrap" style="height:240px"><canvas id="chanChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Order Activity — Day of Week</div><div class="chart-sub">Average daily orders</div></div>
+        <div class="chart-wrap" style="height:240px"><canvas id="dowChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: CUSTOMERS ── -->
+  <section class="page" id="page-customers">
+    <div class="kpi-grid four-col">
+      <div class="kpi-card"><div class="kpi-label">Total Customers</div><div class="kpi-val" id="cu-total">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Unique Customers</div><div class="kpi-val" id="cu-unique">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Return Rate</div><div class="kpi-val" id="cu-rr">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Avg Order Value</div><div class="kpi-val" id="cu-aov">—</div></div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Customer Segments (RFM)</div><div class="chart-sub">Recency · Frequency · Monetary</div></div>
+        <div class="chart-wrap" style="height:240px"><canvas id="segChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Revenue by Region</div></div>
+        <div id="region-bars" class="progress-list"></div>
+      </div>
+    </div>
+
+    <div class="chart-card full-width">
+      <div class="chart-header"><div class="chart-title">New vs Returning Customers — Monthly</div></div>
+      <div class="legend-row">
+        <span><span class="leg-sq" style="background:#1565C0"></span>New</span>
+        <span><span class="leg-sq" style="background:#00897B"></span>Returning</span>
+      </div>
+      <div class="chart-wrap" style="height:220px"><canvas id="custTrendChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: PRODUCTS ── -->
+  <section class="page" id="page-products">
+    <div class="chart-card full-width">
+      <div class="chart-header"><div class="chart-title">Product Performance</div><div class="chart-sub">Ranked by total revenue for selected period</div></div>
+      <div class="table-wrap">
+        <table id="prod-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Product</th><th>Category</th>
+              <th>Units Sold</th><th>Revenue (₹)</th><th>Rating</th><th>Stock</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="prod-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Revenue vs Units — Scatter</div></div>
+        <div class="chart-wrap" style="height:240px"><canvas id="scatterChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Category Revenue Share</div></div>
+        <div class="chart-wrap" style="height:240px"><canvas id="catRevChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: REPORTS ── -->
+  <section class="page" id="page-reports">
+    <div class="reports-grid">
+      <div class="report-card" onclick="downloadReport('sales')">
+        <div class="rep-icon" style="background:#E3F2FD">📊</div>
+        <div class="rep-info">
+          <div class="rep-title">Sales Summary Report</div>
+          <div class="rep-desc">Daily revenue, orders, AOV and profit breakdown</div>
+        </div>
+        <div class="rep-dl">⬇ CSV</div>
+      </div>
+      <div class="report-card" onclick="downloadReport('customers')">
+        <div class="rep-icon" style="background:#E8F5E9">👥</div>
+        <div class="rep-info">
+          <div class="rep-title">Customer Behaviour Report</div>
+          <div class="rep-desc">Customer LTV, order history, region and channel data</div>
+        </div>
+        <div class="rep-dl">⬇ CSV</div>
+      </div>
+      <div class="report-card" onclick="downloadReport('products')">
+        <div class="rep-icon" style="background:#FFF8E1">📦</div>
+        <div class="rep-info">
+          <div class="rep-title">Product Performance Report</div>
+          <div class="rep-desc">Units sold, revenue, profit margin and discounts by product</div>
+        </div>
+        <div class="rep-dl">⬇ CSV</div>
+      </div>
+      <div class="report-card" onclick="downloadReport('full')">
+        <div class="rep-icon" style="background:#FCE4EC">🗂</div>
+        <div class="rep-info">
+          <div class="rep-title">Full Dataset Export</div>
+          <div class="rep-desc">Complete raw orders dataset for the selected period</div>
+        </div>
+        <div class="rep-dl">⬇ CSV</div>
+      </div>
+    </div>
+
+    <div class="chart-card full-width" style="margin-top:24px">
+      <div class="chart-header"><div class="chart-title">Period Summary</div><div class="chart-sub">Snapshot of key metrics for the currently selected time range</div></div>
+      <div class="summary-grid" id="report-summary"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ Report downloaded!</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
